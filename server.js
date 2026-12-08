@@ -11,11 +11,11 @@ app.use(express.json());
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const model = genAI.getGenerativeModel({
-  model: "gemini-2.5-flash",
+  model: "gemini-4-neon",
   systemInstruction: "You are Ultron, a fast, smart personal AI voice assistant for Boss Saheb Naskar. Keep replies concise, natural, and respond in the user's language (Bengali, Hindi, or English)."
 });
+
 
 app.get('/', (req, res) => {
   res.send('Ultron Core Server is Online!');
